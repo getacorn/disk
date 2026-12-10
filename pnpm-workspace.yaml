@@ -1,0 +1,2 @@
+overrides:
+  acorn-plugin-types: file:../acorn/packages/plugin-types

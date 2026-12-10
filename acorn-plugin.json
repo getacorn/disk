@@ -1,0 +1,47 @@
+{
+  "$schema": "https://getacorn.dev/schemas/acorn-plugin.schema.json",
+  "id": "disk",
+  "name": "Disk cleanup",
+  "version": "0.1.0",
+  "baseline": "acorn-1",
+  "apiVersion": "5",
+  "node": "./node.js",
+  "client": "./client.js",
+  "emits": [{ "verb": "progress", "description": "A scan or a clean moved on a step." }],
+  "permissions": {
+    "api": [],
+    "events": ["plugin:disk:progress"],
+    "node": {
+      "core": ["tasks", "projects:read", "prefs"],
+      "capabilities": [],
+      "secrets": false,
+      "exec": true,
+      "net": []
+    }
+  },
+  "contributions": {
+    "frames": [
+      {
+        "target": "settings",
+        "id": "disk-cleanup",
+        "label": "Disk cleanup",
+        "category": "machines",
+        "settingsScope": "node",
+        "glyph": "hard-drive",
+        "keywords": ["clean", "cache", "node_modules", "free space", "storage"],
+        "sections": [
+          { "id": "overview", "label": "Overview" },
+          { "id": "projects", "label": "Project build folders" },
+          { "id": "caches", "label": "Package caches" },
+          { "id": "xcode", "label": "Xcode" },
+          { "id": "folders", "label": "Folders to scan" },
+          { "id": "never", "label": "Never clean" }
+        ],
+        "layout": "single",
+        "regions": { "body": { "kind": "remote", "entry": "settings" } }
+      }
+    ],
+    "extensions": [{ "id": "storage", "point": "core:storage", "label": "Disk cleanup", "remote": "storage" }],
+    "auditActions": [{ "id": "clean", "label": "Cleaned disk space" }]
+  }
+}
