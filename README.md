@@ -20,10 +20,10 @@ the page shows how much free space the disk gained and any row it skipped, with 
 
 ## Requirements
 
-The two file dependencies in `package.json` point at `../acorn/packages/plugin-sdk` and
-`../acorn/packages/plugin-types`. Run `pnpm build` in each of those folders before `pnpm install`
-here, because the plugin bundles their built output. `pnpm-workspace.yaml` points the SDK's own
-dependency on the types package at the same folder.
+`acorn-plugin-sdk` and `acorn-plugin-types` aren't on npm, so `packs/` holds packed copies of
+both, at SDK 1.3.0. To move to a newer SDK, pack both from an Acorn checkout with
+`pnpm --filter acorn-plugin-sdk pack` and `pnpm --filter acorn-plugin-types pack`, replace the files in
+`packs/`, and update the file names in `package.json` and `pnpm-workspace.yaml`. Then run `pnpm install`.
 
 ## Build and install
 
